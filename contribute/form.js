@@ -1,4 +1,4 @@
-import { RECIPIENT, IMPORTANCE, DATA_AVAILABILITY, uid, blankTask, blankStep, activeItems, effectiveIds, normalizeTask, exportTask, validationError, taskSummary } from './model.js?v=5';
+import { RECIPIENT, IMPORTANCE, DATA_AVAILABILITY, uid, blankTask, blankStep, activeItems, effectiveIds, normalizeTask, exportTask, validationError, taskSummary } from './model.js?v=6';
 import { exampleMarkup } from './example-view.js';
 import { SUBMISSION_ENDPOINT } from './config.js';
 
@@ -137,7 +137,7 @@ function download() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   const name = state.task.name.replace(/[^a-z\d -]/gi, '').trim().replace(/\s+/g, '-').slice(0, 70) || 'draft';
-  a.href = url; a.download = `MedCUA-${name}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  a.href = url; a.download = `MedWorkX-${name}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 async function copySummary(inReview = false) {
   const summary = taskSummary(state);
@@ -170,9 +170,9 @@ function openReview(validate = true) {
     ${data.task.note ? `<p class="small muted">${escape(data.task.note)}</p>` : ''}
     ${data.task.reference ? `<p class="small"><a class="text-link" href="${escape(data.task.reference)}" target="_blank" rel="noopener noreferrer">Reference</a></p>` : ''}
     ${data.comments ? `<section class="review-comments" aria-label="Comments"><h3>Comments</h3><p class="preserve-lines">${escape(data.comments)}</p></section>` : ''}`;
-  const fullMail = `mailto:${RECIPIENT}?subject=${encodeURIComponent(`MedCUA task: ${state.task.name}`)}&body=${encodeURIComponent(taskSummary(state))}`;
+  const fullMail = `mailto:${RECIPIENT}?subject=${encodeURIComponent(`MedWorkX task: ${state.task.name}`)}&body=${encodeURIComponent(taskSummary(state))}`;
   const longMail = fullMail.length > 1800;
-  $('#send-email').href = longMail ? `mailto:${RECIPIENT}?subject=${encodeURIComponent(`MedCUA task: ${state.task.name}`)}&body=${encodeURIComponent('Please find my task submission in the attached JSON file.\n\n(Attach the downloaded MedCUA task file before sending.)')}` : fullMail;
+  $('#send-email').href = longMail ? `mailto:${RECIPIENT}?subject=${encodeURIComponent(`MedWorkX task: ${state.task.name}`)}&body=${encodeURIComponent('Please find my task submission in the attached JSON file.\n\n(Attach the downloaded MedWorkX task file before sending.)')}` : fullMail;
   $('#send-email').dataset.download = String(longMail);
   $('#send-status').textContent = '';
   if (!dialog.open) dialog.showModal();
@@ -314,8 +314,8 @@ $('#submit-task')?.addEventListener('click', async () => {
   const data = snapshot();
   const sentId = submissionId;
   const sentRevision = revision;
-  const payload = { subject: `MedCUA task: ${state.task.name.replace(/[\r\n]/g, ' ').slice(0, 140)}`,
-    source: 'https://jakobshen.github.io/MedCUA/contribute/', submission_id: sentId,
+  const payload = { subject: `MedWorkX task: ${state.task.name.replace(/[\r\n]/g, ' ').slice(0, 140)}`,
+    source: 'https://medworkx.org/contribute/', submission_id: sentId,
     task: state.task.name, name: state.contact.name.trim(), email: state.contact.email.trim(), affiliation: state.contact.affiliation.trim(),
     message: taskSummary(state), structured_task_json: JSON.stringify(data),
     ...(data.task.videoUrl ? { video_url: data.task.videoUrl } : {}), _gotcha: '' };

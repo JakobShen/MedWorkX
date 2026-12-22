@@ -268,7 +268,7 @@ test('invalid JSON or an unrelated/unsupported schema cannot be imported', () =>
   for (const raw of [null, {}, [], { schemaVersion: 2 }, { schemaVersion: '1' },
     { schemaVersion: 1, task: {}, steps: [] },
     { schemaVersion: 1, task: { tools: [], modalities: [] }, steps: 'not an array' }]) {
-    assert.throws(() => normalizeTask(raw), /Choose a MedCUA task JSON file/);
+    assert.throws(() => normalizeTask(raw), /Choose a MedWorkX task JSON file/);
   }
 });
 

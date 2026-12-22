@@ -1,5 +1,5 @@
 ---
-name: MedCUA presentation design
+name: MedWorkX presentation design
 description: A light research introduction, restrained navy typography and authentic clinical imagery.
 colors:
   navy: "#003359"
@@ -15,7 +15,7 @@ rounded:
   replay: "8px"
 ---
 
-# MedCUA design system
+# MedWorkX design system
 
 ## Overview
 
@@ -29,7 +29,7 @@ The implementation is `editorial.css`, `pages-editorial.css` and `editorial.js`.
 - Link blue identifies text actions, focus, the caret and selected title emphasis.
 - White and pale blue-grey alternate between sections. Secondary text uses `#40566B`; metadata uses `#536B80`.
 - Thin rules use `#DCE4EB`; stronger control boundaries use `#C6D3DF`. Selection uses `#C2DCF0` with navy text.
-- Keep clinical images, research figures and portrait assets in their own colors. Affiliation logos retain their original colors. The header pairs the MedCUA wordmark with the existing TUM mark, separated by a thin rule.
+- Keep clinical images, research figures and portrait assets in their own colors. Affiliation logos retain their original colors. The header pairs the MedWorkX wordmark with the existing TUM mark, separated by a thin rule.
 
 ## Typography
 

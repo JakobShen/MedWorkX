@@ -44,7 +44,7 @@ function webUrl(value, requiredOrigin) {
 // Only accept the documented task format. Imported content never becomes markup.
 export function normalizeTask(raw) {
   if (!raw || raw.schemaVersion !== 1 || !raw.task || !Array.isArray(raw.steps) ||
-      !Array.isArray(raw.task.tools) || !Array.isArray(raw.task.modalities)) throw new Error('Choose a MedCUA task JSON file.');
+      !Array.isArray(raw.task.tools) || !Array.isArray(raw.task.modalities)) throw new Error('Choose a MedWorkX task JSON file.');
   const result = blankTask();
   const items = list => list.map(item => ({ id: uid(), oldId: text(item?.id), name: text(item?.name) }));
   const tools = items(raw.task.tools);
@@ -113,7 +113,7 @@ export function validationError(state) {
 export function taskSummary(state) {
   const names = (items, ids) => items.filter(item => ids.includes(item.id)).map(item => item.name).join(', ');
   const data = exportTask(state);
-  const lines = ['MEDCUA TASK SUBMISSION', ...(data.task.exampleTitle ? ['', data.task.exampleTitle] : []), '', data.task.name, '', 'TASK', data.task.description,
+  const lines = ['MEDWORKX TASK SUBMISSION', ...(data.task.exampleTitle ? ['', data.task.exampleTitle] : []), '', data.task.name, '', 'TASK', data.task.description,
     '', 'DATA USED', data.task.data];
   if (data.task.dataAvailability.length) {
     lines.push(`Dataset availability: ${data.task.dataAvailability.map(key => DATA_AVAILABILITY[key]).join(', ')}`);

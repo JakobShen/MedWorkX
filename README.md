@@ -1,6 +1,6 @@
-# MedCUA website
+# MedWorkX website
 
-Research site for MedCUA, computer-use agents for medicine, published with GitHub Pages at <https://jakobshen.github.io/MedCUA/>.
+Research site for MedWorkX, computer-use agents for medicine, published with GitHub Pages at <https://medworkx.org/>.
 
 The site is static: plain HTML, CSS and a little vanilla JavaScript, with no build step. GitHub Pages serves this directory as it is.
 
@@ -10,9 +10,9 @@ The site is static: plain HTML, CSS and a little vanilla JavaScript, with no bui
 | --- | --- |
 | `index.html` | Homepage: hero, about, call for tasks, team preview |
 | `projects/` | Short entries for each project with links to their own sites; BibTeX at `projects/#cite` |
-| `team/` | MedCUA core team, affiliations, and funding |
+| `team/` | MedWorkX core team, affiliations, and funding |
 | `contribute/` | "Share a task" form with a worked example (Formspree delivery, email fallback) |
-| `404.html` | Not-found page; uses `<base href="/MedCUA/">` because Pages serves it for any missing URL |
+| `404.html` | Not-found page; uses `root-relative navigation and assets` because Pages serves it for any missing URL |
 
 ## Design system
 
